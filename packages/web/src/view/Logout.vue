@@ -1,0 +1,3 @@
+<template>
+    Logout Component
+</template>

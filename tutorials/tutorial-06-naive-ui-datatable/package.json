@@ -1,0 +1,21 @@
+{
+  "name": "tutorial-06-naive-ui-datatable",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "step-1": "STEP=1 vite --host 127.0.0.1 --port 3040",
+    "step-2": "STEP=2 vite --host 127.0.0.1 --port 3040",
+    "step-3": "STEP=3 vite --host 127.0.0.1 --port 3040",
+    "step-4": "STEP=4 vite --host 127.0.0.1 --port 3040",
+    "step-5": "STEP=5 vite --host 127.0.0.1 --port 3040",
+    "step-6": "STEP=6 vite --host 127.0.0.1 --port 3040"
+  },
+  "dependencies": {
+    "naive-ui": "^2.43.2",
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "vite": "^7.1.9"
+  }
+}

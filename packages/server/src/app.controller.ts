@@ -22,22 +22,4 @@ export class AppController {
     return { status: 'ok' };
   }
  
-  // @UseGuards(LoginGuard)
-  // @Get('notices') 
-  // getNotices(): Notice[] {
-  //   return this.appService.getNotices(); 
-  // }
-
-
-  @UseGuards(LoginGuard)
-  @Get('notices') 
-  getNotices(): Promise<Notice[]> {
-    return this.appService.getNotices(); 
-  }
-
-  @UseGuards(LoginGuard)
-  @Post('notices')
-  postNotice(@Body({ schema: noticeSchema}) notice: Notice): Promise<Notice> { 
-    return this.appService.postNotice(notice); 
-  }
 }

@@ -3,6 +3,8 @@
 import { http } from '@/http'
 import type { Notice } from 'shared'; 
 import { ref } from 'vue';
+import { NDataTable, NButton, NInput } from 'naive-ui'
+import type { DataTableColumns } from 'naive-ui';
 
 let notices = ref<Notice[]>([]);
 let loading = ref<boolean>(true); 
@@ -28,21 +30,50 @@ const createNotice = async () => {
     getNotices(); 
 }
 
+const columns : DataTableColumns<Notice> = [
+    {key: 'title', title: '标题', width: 250}, 
+    {key: 'content', title: '内容'},
+    {key: 'status', title: '状态'}, 
+    {key: 'createdAt', title: '创建时间'}
+]
+
+
 </script>
 
 <template>
     Notice Component
    
-    <ul v-if="!loading">
+    <!-- <ul v-if="!loading">
         <li v-for="notice in notices" :key="notice.id">
             {{ notice.title }} - {{ notice.content }} - {{ notice.status }} - {{ notice.createdAt }}
         </li>
-    </ul>
+    </ul> -->
 
-    <form @submit.prevent="createNotice">
+    <!-- <form @submit.prevent="createNotice">
         <input v-model="title" placeholder="标题" />
         <input v-model="content" placeholder="内容" />
         <button>发表</button>
-    </form>
+    </form> -->
 
+    <!-- use naive-ui to pretty list all the notices. -->
+    <NDataTable :columns="columns" :data="notices" />
+
+    <form @submit.prevent="createNotice" class="notice-form">
+        <NInput v-model:value="title" placeholder="标题" />
+        <NInput v-model:value="content" placeholder="内容" />
+        <NButton attr-type="submit" type="primary">发表</NButton>
+    </form>
+    
 </template>
+
+<style scoped>
+.notice-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.notice-form :deep(.n-input) {
+  width: 240px;
+}
+</style>

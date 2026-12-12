@@ -25,7 +25,6 @@ router.beforeEach(async (to) => {
   
   const response = await http.get<boolean>('http://localhost:3000/lc/me'); 
   const logged_in: boolean = response.data; 
-  console.log('before each', logged_in); 
   if (!logged_in)
     return { path: '/login' }
   else 

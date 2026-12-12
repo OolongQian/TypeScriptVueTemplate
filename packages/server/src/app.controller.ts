@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Body, UseGuards } from '@nestjs/common';
 import { LoginGuard } from './lc/auth.guard';
 import { AppService } from './app.service';
-import type { HealthResponse, Notice } from 'shared';
+import { type HealthResponse, type Notice, noticeSchema } from 'shared';
 
 @Controller()
 export class AppController {
@@ -30,7 +30,7 @@ export class AppController {
 
   @UseGuards(LoginGuard)
   @Post('notices')
-  postNotice(@Body() notice: Notice): void { 
+  postNotice(@Body({ schema: noticeSchema}) notice: Notice): void { 
     this.appService.postNotice(notice); 
   }
 

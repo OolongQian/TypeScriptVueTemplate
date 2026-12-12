@@ -1,0 +1,22 @@
+generator client { 
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider    = "mysql"
+    url = "mysql://root:Qian831800@127.0.0.1:3306/notice_app"
+}
+
+enum NoticeStatus { 
+    active
+    inactive
+}
+
+model Notice { 
+    id Int @id @default(autoincrement())
+    title String @db.VarChar(255)
+    content String @db.Text
+    status NoticeStatus @default(active)
+    createdAt  DateTime @default(now())
+}
+

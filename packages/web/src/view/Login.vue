@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
-import { NButton } from 'naive-ui'; 
 import { http } from '@/http'
+import { NButton, NResult, NSpin } from 'naive-ui';
 
 const mockLogin = async () => { 
     // receive and save session_id. 
@@ -14,6 +14,9 @@ const mockLogin = async () => {
 </script>
 
 <template>
-    Login Component
-    <NButton @click="mockLogin">测试账号登录</NButton>
+    <NResult status="info" title="开发环境">
+        <template #footer>
+          <NButton type="primary" @click="mockLogin">测试账号登录</NButton>
+        </template>
+    </NResult>
 </template>

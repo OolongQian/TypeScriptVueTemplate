@@ -16,7 +16,6 @@ import { NButton, NLayout, NLayoutContent, NLayoutHeader, NLayoutSider, NMenu } 
         <RouterLink to="/logout">Logout</RouterLink><br/>
         <RouterLink to="/notice">Notice</RouterLink><br/>
         <RouterLink to="/axios">Axios</RouterLink><br/>
-        <RouterLink to="/typed-axios">Typed Axios</RouterLink><br/>
       </NLayoutSider>
       <NLayoutContent>
         This is content. <br/>

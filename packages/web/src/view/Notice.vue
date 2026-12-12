@@ -1,6 +1,6 @@
 <script setup lang="ts"> 
 
-import {http} from '@/http'
+import { http } from '@/http'
 import type { Notice } from 'shared'; 
 import { ref } from 'vue';
 

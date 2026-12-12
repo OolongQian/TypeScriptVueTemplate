@@ -21,7 +21,7 @@ export class AppController {
   getTypedHealth(): HealthResponse {
     return { status: 'ok' };
   }
-
+ 
   // @UseGuards(LoginGuard)
   // @Get('notices') 
   // getNotices(): Notice[] {

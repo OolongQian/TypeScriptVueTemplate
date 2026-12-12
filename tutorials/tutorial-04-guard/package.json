@@ -1,0 +1,24 @@
+{
+  "name": "tutorial-04-guard",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@nestjs/common": "^12.0.1",
+    "@nestjs/core": "^12.0.1",
+    "@nestjs/platform-express": "^12.0.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "scripts": {
+    "step-1": "tsc && node dist/step-1/main.js",
+    "step-2": "tsc && node dist/step-2/main.js",
+    "step-3": "tsc && node dist/step-3/main.js",
+    "step-4": "tsc && node dist/step-4/main.js",
+    "step-5": "tsc && node dist/step-5/main.js",
+    "step-6": "tsc && node dist/step-6/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.2"
+  }
+}

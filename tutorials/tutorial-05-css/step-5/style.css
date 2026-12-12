@@ -1,0 +1,9 @@
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.item {
+  background: #bbf7d0;
+  padding: 16px;
+}

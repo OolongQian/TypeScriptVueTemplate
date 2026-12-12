@@ -1,0 +1,21 @@
+{
+  "name": "template",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "db": "tsx scripts/test-db.ts",
+    "db:down": "tsx scripts/test-db.ts down",
+    "build": "tsx scripts/build.ts",
+    "pub": "tsx scripts/build.ts --pub",
+    "check": "pnpm --filter @app/server check && pnpm --filter shared typecheck && pnpm --filter @app/web run check && pnpm --filter @app/web run build",
+    "test": "pnpm --filter @app/server test",
+    "initrepo": "tsx scripts/initrepo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.1",
+    "jsonpc-ts": "^0.4.2",
+    "tsx": "^4.23.13",
+    "typescript": "^6.0.3"
+  }
+}

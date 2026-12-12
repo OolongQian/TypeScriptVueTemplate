@@ -1,6 +1,6 @@
 <script setup lang="ts"> 
 
-import axios from 'axios'; 
+import {http} from '@/http'
 import type { Notice } from 'shared'; 
 import { ref } from 'vue';
 
@@ -8,7 +8,7 @@ let notices = ref<Notice[]>([]);
 let loading = ref<boolean>(true); 
 const getNotices = async () => {
     loading.value = true; 
-    const response = await axios.get('http://localhost:3000/notices')
+    const response = await http.get('http://localhost:3000/notices')
     notices.value = response.data;
     loading.value = false; 
 }
@@ -24,7 +24,7 @@ const createNotice = async () => {
         status: 'active', 
         createdAt: new Date()
     } 
-    await axios.post('http://localhost:3000/notices', notice)
+    await http.post('http://localhost:3000/notices', notice)
     getNotices(); 
 }
 

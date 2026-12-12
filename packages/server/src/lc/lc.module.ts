@@ -6,5 +6,6 @@ import { LcService } from './lc.service';
   imports: [],
   controllers: [LcController],
   providers: [LcService],
+  exports: [LcService]
 })
 export class LcModule {}
